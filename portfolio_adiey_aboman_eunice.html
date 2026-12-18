@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adiey Aboman Eunice — Community Manager, Marketing Digital & Web</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Configuration de la palette personnalisée -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#14213D',
+                        navyLight: '#1E2F54',
+                        emeraldAccent: '#0F766E',
+                        emeraldHover: '#0D9488',
+                        emeraldSoft: '#CCFBF1',
+                        offwhite: '#F8F9FA',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Styles additionnels subtils pour une finition éditoriale */
+        body {
+            background-color: #F8F9FA;
+            color: #14213D;
+        }
+        .card-hover {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px -10px rgba(20, 33, 61, 0.12);
+            border-color: rgba(15, 118, 110, 0.3);
+        }
+        .filter-btn.active {
+            background-color: #14213D;
+            color: #FFFFFF;
+            border-color: #14213D;
+        }
+        .project-card {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .toast {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-navy bg-offwhite selection:bg-emeraldAccent selection:text-white">
+
+    <!-- NOTIFICATION TOAST (Copie rapide) -->
+    <div id="toast" class="toast fixed bottom-6 right-6 z-50 bg-navy text-white px-5 py-3 rounded-xl shadow-lg flex items-center gap-3 opacity-0 pointer-events-none translate-y-4">
+        <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toast-message" class="text-sm font-medium">Copié dans le presse-papiers !</span>
+    </div>
+
+    <!-- HEADER STICKY -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo / Nom -->
+                <a href="#accueil" class="flex items-center gap-2.5 group">
+                    <span class="w-9 h-9 rounded-xl bg-navy text-white font-display font-bold text-sm flex items-center justify-center group-hover:bg-emeraldAccent transition-colors">
+                        AE
+                    </span>
+                    <span class="font-display font-bold text-base sm:text-lg tracking-tight text-navy">
+                        Adiey Eunice
+                    </span>
+                </a>
+
+                <!-- Navigation Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                    <a href="#accueil" class="hover:text-emeraldAccent transition-colors">Accueil</a>
+                    <a href="#apropos" class="hover:text-emeraldAccent transition-colors">À propos</a>
+                    <a href="#projets" class="hover:text-emeraldAccent transition-colors">Projets</a>
+                    <a href="#competences" class="hover:text-emeraldAccent transition-colors">Compétences</a>
+                    <a href="#formations" class="hover:text-emeraldAccent transition-colors">Parcours</a>
+                    <a href="#contact" class="px-4 py-2 rounded-xl bg-emeraldAccent text-white hover:bg-emeraldHover transition-colors font-semibold shadow-sm">
+                        Contact
+                    </a>
+                </nav>
+
+                <!-- Bouton Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Ouvrir le menu" class="md:hidden p-2 rounded-xl text-navy hover:bg-slate-100 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-2 shadow-sm">
+            <a href="#accueil" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-slate-50">Accueil</a>
+            <a href="#apropos" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-slate-50">À propos</a>
+            <a href="#projets" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-slate-50">Projets</a>
+            <a href="#competences" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-slate-50">Compétences</a>
+            <a href="#formations" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-slate-50">Parcours</a>
+            <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-emeraldAccent text-center mt-2">Me contacter</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. HERO SECTION -->
+        <section id="accueil" class="relative overflow-hidden py-16 sm:py-24 lg:py-28">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                    <!-- Colonne Texte -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emeraldAccent text-xs sm:text-sm font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-emeraldAccent animate-pulse"></span>
+                            Disponible immédiatement — Stage ou Emploi (Abidjan)
+                        </div>
+
+                        <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-navy leading-tight tracking-tight">
+                            Je transforme les écrans froids en <span class="text-emeraldAccent">relations clients chaleureuses</span>.
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            <strong class="text-navy font-semibold">Adiey Aboman Eunice</strong> — Community Manager, Marketing Digital &amp; Développeuse Web Junior. Étudiante en Licence 3 E-commerce &amp; Marketing Digital à l'UVCI.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#projets" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-navy text-white font-semibold text-sm hover:bg-navyLight transition-all shadow-md hover:shadow-lg">
+                                Voir mes projets
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </a>
+                            <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white text-emeraldAccent border border-emeraldAccent/40 font-semibold text-sm hover:bg-emerald-50 transition-all">
+                                Me contacter
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Colonne Photo / Placeholder -->
+                    <div class="lg:col-span-5 flex flex-col items-center">
+                        <div class="relative group">
+                            <!-- Décor géométrique discret -->
+                            <div class="absolute -inset-3 bg-emeraldAccent/10 rounded-[2.5rem] rotate-3 -z-10"></div>
+                            <div class="absolute -inset-3 bg-navy/5 rounded-[2.5rem] -rotate-2 -z-10"></div>
+
+                            <!-- Cadre Photo -->
+                            <div class="w-64 h-64 sm:w-72 sm:h-72 rounded-[2rem] bg-white border-2 border-slate-200 shadow-lg overflow-hidden flex flex-col items-center justify-center relative">
+                                <!-- Pour mettre ta photo : remplace la balise div ci-dessous par <img src="ta-photo.jpg" alt="Adiey Aboman Eunice" class="w-full h-full object-cover"> -->
+                                <div class="w-full h-full bg-gradient-to-br from-navy to-navyLight flex flex-col items-center justify-center text-white p-6">
+                                    <span class="font-display font-extrabold text-6xl sm:text-7xl tracking-tight text-white">AE</span>
+                                    <span class="mt-2 text-xs font-medium tracking-widest uppercase text-emerald-300">Adiey Eunice</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-xs text-slate-500 text-center max-w-[260px]">
+                            Astuce : tu peux remplacer ce bloc « AE » par ta photo portrait en une ligne dans le code HTML.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. À PROPOS & PARCOURS -->
+        <section id="apropos" class="py-16 sm:py-20 bg-white border-y border-slate-200/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-emeraldAccent">À propos</span>
+                    <h2 class="mt-2 font-display font-bold text-2xl sm:text-3xl text-navy">
+                        Un profil hybride entre créativité digitale et maîtrise technique
+                    </h2>
+                    <p class="mt-5 text-slate-600 text-base sm:text-lg leading-relaxed">
+                        À 22 ans, j'associe sens créatif et logique technique. Certifiée en programmation web (DigiFemmes Academy &amp; Simplon CI) et en fin de Licence E-commerce &amp; Marketing Digital (UVCI), je conçois des contenus engageants, j'anime des communautés et j'utilise l'IA générative (<strong class="text-navy">Gemini Pro, Claude Pro</strong>) ainsi que le code (<strong class="text-navy">HTML/CSS, WordPress, Python</strong>) pour booster la visibilité des marques.
+                    </p>
+                </div>
+
+                <!-- 3 Cartes Atouts Clés -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="card-hover p-6 sm:p-7 rounded-2xl bg-offwhite border border-slate-200/80 text-center">
+                        <div class="w-12 h-12 mx-auto rounded-xl bg-navy/5 text-navy flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-emeraldAccent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-navy">22 ans &amp; Polyvalente</h3>
+                        <p class="mt-1.5 text-sm text-slate-600">Double casquette Communication + Code pour livrer vite et bien.</p>
+                    </div>
+
+                    <div class="card-hover p-6 sm:p-7 rounded-2xl bg-offwhite border border-slate-200/80 text-center">
+                        <div class="w-12 h-12 mx-auto rounded-xl bg-navy/5 text-navy flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-emeraldAccent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-navy">4+ Expériences</h3>
+                        <p class="mt-1.5 text-sm text-slate-600">Relation client, Community Management &amp; Développement Web.</p>
+                    </div>
+
+                    <div class="card-hover p-6 sm:p-7 rounded-2xl bg-offwhite border border-slate-200/80 text-center">
+                        <div class="w-12 h-12 mx-auto rounded-xl bg-navy/5 text-navy flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-emeraldAccent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-navy">100% Opérationnelle</h3>
+                        <p class="mt-1.5 text-sm text-slate-600">Outils IA (Gemini, Claude), suite bureautique et Web modernes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PROJETS & EXPÉRIENCES (Filtrables) -->
+        <section id="projets" class="py-16 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-emeraldAccent">Réalisations &amp; Expériences</span>
+                        <h2 class="mt-2 font-display font-bold text-2xl sm:text-3xl text-navy">
+                            Projets &amp; Expériences concrètes
+                        </h2>
+                    </div>
+
+                    <!-- Boutons de filtrage -->
+                    <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrer les projets">
+                        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium border border-slate-300 bg-white text-slate-700 hover:border-navy transition-all">
+                            Tout
+                        </button>
+                        <button data-filter="marketing" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium border border-slate-300 bg-white text-slate-700 hover:border-navy transition-all">
+                            Marketing &amp; Social
+                        </button>
+                        <button data-filter="web" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium border border-slate-300 bg-white text-slate-700 hover:border-navy transition-all">
+                            Web &amp; Code
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grille de Projets -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Carte 1 : Le Maître du QCM -->
+                    <article data-category="marketing" class="project-card card-hover bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emeraldAccent border border-emerald-200/60">
+                                    Marketing &amp; Social
+                                </span>
+                                <span class="text-xs font-medium text-slate-400">TikTok</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-navy">Le Maître du QCM</h3>
+                            <p class="text-xs font-semibold text-emeraldAccent mt-1">Co-gestionnaire &amp; Stratège de contenu</p>
+                            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                                Création de contenus engageants, veille des tendances, compréhension de l'algorithme TikTok et stratégie éditoriale pour maximiser la rétention.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">TikTok</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Stratégie</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">IA</span>
+                        </div>
+                    </article>
+
+                    <!-- Carte 2 : Walêbo Voyage -->
+                    <article data-category="marketing" class="project-card card-hover bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emeraldAccent border border-emerald-200/60">
+                                    Marketing &amp; Social
+                                </span>
+                                <span class="text-xs font-medium text-slate-400">2025 • 3 mois</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-navy">Walêbo Voyage</h3>
+                            <p class="text-xs font-semibold text-emeraldAccent mt-1">Community Manager</p>
+                            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                                Création et animation des pages Facebook, Instagram, WhatsApp et TikTok, conception de visuels et rédactionnels adaptés au secteur du voyage.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Canva</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Social Media</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Copywriting</span>
+                        </div>
+                    </article>
+
+                    <!-- Carte 3 : Bouygues Télécom -->
+                    <article data-category="marketing" class="project-card card-hover bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emeraldAccent border border-emerald-200/60">
+                                    Marketing &amp; Social
+                                </span>
+                                <span class="text-xs font-medium text-slate-400">Janv. – Déc. 2025</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-navy">Bouygues Télécom</h3>
+                            <p class="text-xs font-semibold text-emeraldAccent mt-1">Conseillère Clientèle (Centre d'appel)</p>
+                            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                                Gestion des appels entrants/sortants, conseil, fidélisation client, résolution de situations délicates et atteinte d'objectifs sous pression.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Relation client</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Fidélisation</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Objectifs</span>
+                        </div>
+                    </article>
+
+                    <!-- Carte 4 : AIDIR -->
+                    <article data-category="web" class="project-card card-hover bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-navy border border-slate-200">
+                                    Web &amp; Code
+                                </span>
+                                <span class="text-xs font-medium text-slate-400">2023 • 2 mois</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-navy">AIDIR (Plateforme santé)</h3>
+                            <p class="text-xs font-semibold text-navy mt-1">Développeuse Web Full-Stack</p>
+                            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                                Développement d'interfaces utilisateur et administrateur (PHP, SQL, HTML5, CSS3, AJAX/jQuery) pour le recensement des personnes dialysées en Côte d'Ivoire.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">PHP</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">SQL</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">HTML/CSS</span>
+                        </div>
+                    </article>
+
+                    <!-- Carte 5 : Site Touristique (Simplon CI) -->
+                    <article data-category="web" class="project-card card-hover bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-navy border border-slate-200">
+                                    Web &amp; Code
+                                </span>
+                                <span class="text-xs font-medium text-slate-400">2022 – 2023</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-navy">Site Touristique — Villes Côtières</h3>
+                            <p class="text-xs font-semibold text-navy mt-1">Designer &amp; Développeuse WordPress (Simplon CI)</p>
+                            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                                Création du logo, des maquettes et développement complet du site touristique des villes côtières de Côte d'Ivoire sous WordPress.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">WordPress</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Maquette</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Design</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. COMPÉTENCES -->
+        <section id="competences" class="py-16 sm:py-20 bg-white border-y border-slate-200/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-emeraldAccent">Savoir-faire</span>
+                    <h2 class="mt-2 font-display font-bold text-2xl sm:text-3xl text-navy">
+                        Compétences &amp; Outils maîtrisés
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Social Media & Com -->
+                    <div class="card-hover p-6 sm:p-7 rounded-2xl bg-offwhite border border-slate-200/80">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emeraldAccent flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-navy">Social Media &amp; Communication</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-medium text-navy">Community Management</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-medium text-navy">TikTok / FB / Insta / WhatsApp</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-medium text-navy">Stratégie éditoriale</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-medium text-navy">SEO</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-medium text-navy">Relation client</span>
+                        </div>
+                    </div>
+
+                    <!-- IA & Productivité -->
+                    <div class="card-hover p-6 sm:p-7 rounded-2xl bg-offwhite border border-slate-200/80">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emeraldAccent flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-navy">IA &amp; Productivité</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-semibold text-emeraldAccent">Gemini Pro</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-semibold text-emeraldAccent">Claude Pro</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-medium text-navy">Excel / Google Sheets</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-medium text-navy">Word / PowerPoint</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-medium text-navy">Trello / Slack</span>
+                        </div>
+                    </div>
+
+                    <!-- Web & Code -->
+                    <div class="card-hover p-6 sm:p-7 rounded-2xl bg-offwhite border border-slate-200/80">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-navy/5 text-navy flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                </svg>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-navy">Web &amp; Code</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-medium text-navy">WordPress</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-medium text-navy">HTML5 / CSS3</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-medium text-navy">PHP / SQL</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-medium text-navy">JavaScript</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-medium text-navy">Python (scripts &amp; adaptation)</span>
+                        </div>
+                    </div>
+
+                    <!-- Design & Vidéo -->
+                    <div class="card-hover p-6 sm:p-7 rounded-2xl bg-offwhite border border-slate-200/80">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-navy/5 text-navy flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-navy">Design &amp; Vidéo</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-medium text-navy">Canva</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-medium text-navy">CapCut</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-medium text-navy">Figma</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-medium text-navy">Adobe XD</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. FORMATIONS & CERTIFICATIONS (Timeline) -->
+        <section id="formations" class="py-16 sm:py-24">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-emeraldAccent">Éducation</span>
+                    <h2 class="mt-2 font-display font-bold text-2xl sm:text-3xl text-navy">
+                        Formations &amp; Certifications
+                    </h2>
+                </div>
+
+                <div class="relative border-l-2 border-slate-200 ml-3 sm:ml-6 space-y-8">
+                    <!-- Item 1 -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-emeraldAccent ring-4 ring-offwhite"></span>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                            <span class="text-xs font-bold text-emeraldAccent uppercase tracking-wider">2024 – 2026 (en cours)</span>
+                            <h3 class="mt-1 font-display font-bold text-base sm:text-lg text-navy">Licence 3 E-commerce &amp; Marketing Digital</h3>
+                            <p class="text-sm text-slate-600 mt-1">Université Virtuelle de Côte d'Ivoire (UVCI)</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-navy ring-4 ring-offwhite"></span>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">2022 – 2024</span>
+                            <h3 class="mt-1 font-display font-bold text-base sm:text-lg text-navy">Certification Programmation Web &amp; Mobile</h3>
+                            <p class="text-sm text-slate-600 mt-1">DigiFemmes Academy</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-navy ring-4 ring-offwhite"></span>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">2022 – 2023</span>
+                            <h3 class="mt-1 font-display font-bold text-base sm:text-lg text-navy">Certification Développement Web</h3>
+                            <p class="text-sm text-slate-600 mt-1">Simplon Côte d'Ivoire</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-300 ring-4 ring-offwhite"></span>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">2020 – 2021</span>
+                            <h3 class="mt-1 font-display font-bold text-base sm:text-lg text-navy">Baccalauréat Série D</h3>
+                            <p class="text-sm text-slate-600 mt-1">Lycée de Jeunes Filles de Yopougon</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CONTACT -->
+        <section id="contact" class="py-16 sm:py-20 bg-navy text-white">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-300">Contact</span>
+                <h2 class="mt-3 font-display font-extrabold text-2xl sm:text-4xl text-white">
+                    Prête à rejoindre votre équipe à Abidjan
+                </h2>
+                <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+                    Disponible immédiatement en présentiel à <strong class="text-white">Yopougon, Cocody et Plateau</strong> pour un stage ou un emploi.
+                </p>
+
+                <!-- Cartes de contact cliquables + copie rapide -->
+                <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5 text-left">
+                    <!-- Email -->
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5 flex flex-col justify-between gap-4 hover:bg-white/10 transition-colors">
+                        <div>
+                            <p class="text-xs font-semibold text-emerald-300 uppercase tracking-wider">Email</p>
+                            <a href="mailto:abomaneunice@gmail.com" class="mt-1 block text-sm sm:text-base font-medium text-white break-all hover:underline">
+                                abomaneunice@gmail.com
+                            </a>
+                        </div>
+                        <button onclick="copyText('abomaneunice@gmail.com', 'Email copié !')" class="w-full py-2 px-3 rounded-xl bg-emeraldAccent hover:bg-emeraldHover text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                            Copier l'email
+                        </button>
+                    </div>
+
+                    <!-- Téléphone / WhatsApp -->
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5 flex flex-col justify-between gap-4 hover:bg-white/10 transition-colors">
+                        <div>
+                            <p class="text-xs font-semibold text-emerald-300 uppercase tracking-wider">Téléphone / WhatsApp</p>
+                            <a href="https://wa.me/2250720238988" target="_blank" rel="noopener noreferrer" class="mt-1 block text-sm sm:text-base font-medium text-white hover:underline">
+                                +225 07 20 23 89 88
+                            </a>
+                        </div>
+                        <button onclick="copyText('+2250720238988', 'Numéro copié !')" class="w-full py-2 px-3 rounded-xl bg-emeraldAccent hover:bg-emeraldHover text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                            Copier le numéro
+                        </button>
+                    </div>
+
+                    <!-- Localisation -->
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5 flex flex-col justify-between gap-4">
+                        <div>
+                            <p class="text-xs font-semibold text-emerald-300 uppercase tracking-wider">Localisation</p>
+                            <p class="mt-1 text-sm sm:text-base font-medium text-white">
+                                Abidjan, Yopougon (Côte d'Ivoire)
+                            </p>
+                        </div>
+                        <span class="inline-flex items-center justify-center py-2 px-3 rounded-xl bg-white/10 text-slate-200 text-xs font-medium">
+                            Mobilité : Yopougon • Cocody • Plateau
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer class="bg-navy border-t border-white/10 py-6 text-center">
+        <p class="text-xs sm:text-sm text-slate-400">
+            © 2026 Adiey Aboman Eunice — Portfolio
+        </p>
+    </footer>
+
+    <!-- JAVASCRIPT (Menu mobile, Filtrage des projets, Copie rapide) -->
+    <script>
+        // Menu mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Filtrage des projets
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                projectCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    if (filter === 'all' || category === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Copie rapide dans le presse-papiers (compatible iFrame)
+        function copyText(text, successMsg) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.focus();
+            tempInput.select();
+
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast('Impossible de copier automatiquement.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Affichage de la notification Toast
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
